@@ -1,0 +1,36 @@
+{
+  "sessionId": "c1b31c95-c082-45fe-8092-d1c9aa7e6129",
+  "projectHash": "3acdef80383f5d6a328410056004a44ebf1eb0d5be4f7b260d9385733ed41f57",
+  "startTime": "2025-10-27T15:07:33.770Z",
+  "lastUpdated": "2025-10-27T15:08:18.072Z",
+  "messages": [
+    {
+      "id": "4831f661-aa2a-48a8-9df1-a8d14e205c1b",
+      "timestamp": "2025-10-27T15:07:33.770Z",
+      "type": "user",
+      "content": "/mcp"
+    },
+    {
+      "id": "2603a513-a812-4445-a60b-5cdaee4ce549",
+      "timestamp": "2025-10-27T15:08:18.072Z",
+      "type": "gemini",
+      "content": "Hola, soy Gemini. Estoy listo para ayudarte. ¿Qué necesitas?",
+      "thoughts": [
+        {
+          "subject": "Anticipating Interaction",
+          "description": "\\n\\n\n\nI've decided to begin by addressing the user with a welcoming message in Spanish. My primary focus now is to patiently await the user's input, prepared to execute commands as instructed.",
+          "timestamp": "2025-10-27T15:08:18.002Z"
+        }
+      ],
+      "tokens": {
+        "input": 6920,
+        "output": 14,
+        "cached": 0,
+        "thoughts": 58,
+        "tool": 0,
+        "total": 6992
+      },
+      "model": "gemini-2.5-pro"
+    }
+  ]
+}

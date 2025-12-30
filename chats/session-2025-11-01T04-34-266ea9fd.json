@@ -1,0 +1,36 @@
+{
+  "sessionId": "266ea9fd-26e3-45cf-bf03-18564477a0bc",
+  "projectHash": "3acdef80383f5d6a328410056004a44ebf1eb0d5be4f7b260d9385733ed41f57",
+  "startTime": "2025-11-01T04:34:51.615Z",
+  "lastUpdated": "2025-11-01T04:34:54.013Z",
+  "messages": [
+    {
+      "id": "818cbc56-396f-4386-92e3-d4810074d5cc",
+      "timestamp": "2025-11-01T04:34:51.615Z",
+      "type": "user",
+      "content": "update"
+    },
+    {
+      "id": "e4a4a9a8-0337-49ad-a197-8fad49ee22d6",
+      "timestamp": "2025-11-01T04:34:54.013Z",
+      "type": "gemini",
+      "content": "Hola! Soy Gemini. Estoy listo para ayudarte. ¿Qué necesitas?",
+      "thoughts": [
+        {
+          "subject": "Offering Initial Greeting",
+          "description": "\\n\\n\n\nI've crafted a welcoming introduction. It's ready in Spanish, complete with a self-identification as Gemini, and a prompt for the user's instructions. \"Hola! Soy Gemini. Estoy listo para ayudarte. ¿Qué necesitas?\" - I think it’s a good start.",
+          "timestamp": "2025-11-01T04:34:54.000Z"
+        }
+      ],
+      "tokens": {
+        "input": 7017,
+        "output": 14,
+        "cached": 0,
+        "thoughts": 38,
+        "tool": 0,
+        "total": 7069
+      },
+      "model": "gemini-2.5-pro"
+    }
+  ]
+}

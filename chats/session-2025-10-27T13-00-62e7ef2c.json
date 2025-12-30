@@ -1,0 +1,14 @@
+{
+  "sessionId": "62e7ef2c-e539-4504-8c4c-336efee795ea",
+  "projectHash": "3acdef80383f5d6a328410056004a44ebf1eb0d5be4f7b260d9385733ed41f57",
+  "startTime": "2025-10-27T13:00:45.062Z",
+  "lastUpdated": "2025-10-27T13:00:45.062Z",
+  "messages": [
+    {
+      "id": "23249668-1e29-4b2f-8cd3-24d8eb63d9b5",
+      "timestamp": "2025-10-27T13:00:45.062Z",
+      "type": "user",
+      "content": "/mcp desc n8n-agent-mcp"
+    }
+  ]
+}

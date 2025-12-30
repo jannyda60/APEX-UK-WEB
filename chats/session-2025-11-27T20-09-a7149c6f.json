@@ -1,0 +1,14 @@
+{
+  "sessionId": "a7149c6f-e082-4c32-9b9e-e513101c94eb",
+  "projectHash": "3acdef80383f5d6a328410056004a44ebf1eb0d5be4f7b260d9385733ed41f57",
+  "startTime": "2025-11-27T20:09:26.565Z",
+  "lastUpdated": "2025-11-27T20:09:26.566Z",
+  "messages": [
+    {
+      "id": "fe49984d-c8f4-4b41-b90a-cc1de00b73e3",
+      "timestamp": "2025-11-27T20:09:26.566Z",
+      "type": "user",
+      "content": "update"
+    }
+  ]
+}

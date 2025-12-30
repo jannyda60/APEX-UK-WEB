@@ -1,0 +1,14 @@
+{
+  "sessionId": "1a40cf93-ef62-449b-8df5-1364bcf8b678",
+  "projectHash": "3acdef80383f5d6a328410056004a44ebf1eb0d5be4f7b260d9385733ed41f57",
+  "startTime": "2025-12-07T17:51:49.605Z",
+  "lastUpdated": "2025-12-07T17:51:49.605Z",
+  "messages": [
+    {
+      "id": "b685be04-8436-4f75-b5f2-61d52c5fa052",
+      "timestamp": "2025-12-07T17:51:49.605Z",
+      "type": "error",
+      "content": "Automatic update failed. Please try updating manually"
+    }
+  ]
+}

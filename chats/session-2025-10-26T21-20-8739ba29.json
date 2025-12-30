@@ -1,0 +1,261 @@
+{
+  "sessionId": "8739ba29-a4dc-47cb-beab-8e8301def3f6",
+  "projectHash": "3acdef80383f5d6a328410056004a44ebf1eb0d5be4f7b260d9385733ed41f57",
+  "startTime": "2025-10-26T21:20:03.207Z",
+  "lastUpdated": "2025-10-26T21:20:21.529Z",
+  "messages": [
+    {
+      "id": "9a95b58a-d3e9-465a-8e96-48818977f7af",
+      "timestamp": "2025-10-26T21:20:03.208Z",
+      "type": "user",
+      "content": "/mcp desc n8n-agent-mcp"
+    },
+    {
+      "id": "13ce0ee6-dcf8-4f9e-891f-9d1c858a627d",
+      "timestamp": "2025-10-26T21:20:07.628Z",
+      "type": "gemini",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "glob-1761513607537-ce7408b2c3986",
+          "name": "glob",
+          "args": {
+            "pattern": "n8n-agent-mcp"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "glob-1761513607537-ce7408b2c3986",
+                "name": "glob",
+                "response": {
+                  "output": "No files found matching pattern \"n8n-agent-mcp\" within /home/janny-empresa"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2025-10-26T21:20:07.627Z",
+          "resultDisplay": "No files found",
+          "displayName": "FindFiles",
+          "description": "Efficiently finds files matching specific glob patterns (e.g., `src/**/*.ts`, `**/*.md`), returning absolute paths sorted by modification time (newest first). Ideal for quickly locating files based on their name or path structure, especially in large codebases.",
+          "renderOutputAsMarkdown": true
+        }
+      ],
+      "thoughts": [
+        {
+          "subject": "Considering the Next Step",
+          "description": "I've decided to start by searching for the `n8n-agent-mcp` file using the `glob` module. After finding it, I plan to read its contents with `read_file`. Then, I'll dive into analyzing the information to understand what the user is requesting.",
+          "timestamp": "2025-10-26T21:20:06.549Z"
+        },
+        {
+          "subject": "Decoding the Content",
+          "description": "I've successfully located the `n8n-agent-mcp` file using `glob`, and now I'm using `read_file` to access its contents. Based on its name and initial assessment, I anticipate finding either a script or a configuration file. I will then analyze the contents, and prepare to act appropriately according to what I read.",
+          "timestamp": "2025-10-26T21:20:07.525Z"
+        }
+      ],
+      "model": "gemini-2.5-pro",
+      "tokens": {
+        "input": 6585,
+        "output": 10,
+        "cached": 0,
+        "thoughts": 151,
+        "tool": 0,
+        "total": 6746
+      }
+    },
+    {
+      "id": "d832f248-8498-4910-b8e3-f998be72cf62",
+      "timestamp": "2025-10-26T21:20:10.706Z",
+      "type": "gemini",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "list_directory-1761513610696-7482ea9ed019d",
+          "name": "list_directory",
+          "args": {
+            "path": "/home/janny-empresa/n8n-agent-mcp"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "list_directory-1761513610696-7482ea9ed019d",
+                "name": "list_directory",
+                "response": {
+                  "error": "Error listing directory: ENOENT: no such file or directory, stat '/home/janny-empresa/n8n-agent-mcp'"
+                }
+              }
+            }
+          ],
+          "status": "error",
+          "timestamp": "2025-10-26T21:20:10.706Z",
+          "resultDisplay": "Error listing directory: ENOENT: no such file or directory, stat '/home/janny-empresa/n8n-agent-mcp'",
+          "displayName": "ReadFolder",
+          "description": "Lists the names of files and subdirectories directly within a specified directory path. Can optionally ignore entries matching provided glob patterns.",
+          "renderOutputAsMarkdown": true
+        }
+      ],
+      "thoughts": [
+        {
+          "subject": "Considering n8n-agent-mcp",
+          "description": "I've hit a small snag. It seems like the target, `n8n-agent-mcp`, could be a directory, not a file. Currently, I'm pivoting to explore this possibility. I'll need to examine directory contents to understand its makeup.",
+          "timestamp": "2025-10-26T21:20:10.686Z"
+        }
+      ],
+      "model": "gemini-2.5-pro",
+      "tokens": {
+        "input": 6620,
+        "output": 20,
+        "cached": 6258,
+        "thoughts": 54,
+        "tool": 0,
+        "total": 6694
+      }
+    },
+    {
+      "id": "3968b279-9d37-4261-ad52-87c1ef28023d",
+      "timestamp": "2025-10-26T21:20:13.398Z",
+      "type": "gemini",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "search_file_content-1761513613058-96bbb0589a1e2",
+          "name": "search_file_content",
+          "args": {
+            "pattern": "n8n-agent-mcp"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "search_file_content-1761513613058-96bbb0589a1e2",
+                "name": "search_file_content",
+                "response": {
+                  "output": "Found 3 matches for pattern \"n8n-agent-mcp\" in the workspace directory:\n---\nFile: n8n-mcp-server/server.py\nL41: mcp = FastMCP(name=\"n8n-agent-mcp\")\n---\nFile: run_gemini.sh\nL18: echo \"Registrando/Actualizando servidor n8n-agent-mcp...\"\nL19: gemini mcp add n8n-agent-mcp /home/janny-empresa/n8n-mcp-server/venv/bin/python /home/janny-empresa/n8n-mcp-server/server.py \\\n---"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2025-10-26T21:20:13.397Z",
+          "resultDisplay": "Found 3 matches",
+          "displayName": "SearchText",
+          "description": "Searches for a regular expression pattern within the content of files in a specified directory (or current working directory). Can filter files by a glob pattern. Returns the lines containing matches, along with their file paths and line numbers. Total results limited to 20,000 matches like VSCode.",
+          "renderOutputAsMarkdown": true
+        }
+      ],
+      "thoughts": [
+        {
+          "subject": "Locating a String",
+          "description": "I'm currently searching the user's home directory for any files that might contain the string \"n8n-agent-mcp \". This is a follow-up after an initial file search came up empty. Hopefully, this approach will reveal something useful.",
+          "timestamp": "2025-10-26T21:20:13.048Z"
+        }
+      ],
+      "model": "gemini-2.5-pro",
+      "tokens": {
+        "input": 6675,
+        "output": 14,
+        "cached": 6206,
+        "thoughts": 52,
+        "tool": 0,
+        "total": 6741
+      }
+    },
+    {
+      "id": "3cffffc5-059d-466c-bd83-13655fcb1e7e",
+      "timestamp": "2025-10-26T21:20:16.668Z",
+      "type": "gemini",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "read_many_files-1761513616631-0a0f61d06c945",
+          "name": "read_many_files",
+          "args": {
+            "paths": [
+              "/home/janny-empresa/n8n-mcp-server/server.py",
+              "/home/janny-empresa/run_gemini.sh"
+            ]
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "read_many_files-1761513616631-0a0f61d06c945",
+                "name": "read_many_files",
+                "response": {
+                  "output": "Tool execution succeeded."
+                }
+              }
+            },
+            {
+              "text": "--- /home/janny-empresa/n8n-mcp-server/server.py ---\n\nimport os\nimport sys\nimport logging\n\n# --- Configuración de logging para diagnóstico ---\n# Escribirá a /tmp/fastmcp_n8n_debug.log\nlogging.basicConfig(\n    filename='/tmp/fastmcp_n8n_debug.log',\n    level=logging.DEBUG,\n    format='%(asctime)s - %(levelname)s - %(message)s'\n)\n\n# Registrar el inicio del script\nlogging.info(\"=== INICIANDO server.py ===\")\nlogging.info(f\"Python executable: {sys.executable}\")\nlogging.info(f\"Python path: {sys.path}\")\n\n# Registrar variables de entorno relevantes\nn8n_domain = os.environ.get(\"N8N_DOMAIN\")\nn8n_api_key = os.environ.get(\"N8N_API_KEY\")\nlogging.info(f\"N8N_DOMAIN presente: {'SI' if n8n_domain else 'NO'}\")\nlogging.info(f\"N8N_API_KEY presente: {'SI' if n8n_api_key else 'NO'}\")\nif n8n_domain:\n    logging.info(f\"N8N_DOMAIN (primeros 20 chars): {n8n_domain[:20]}...\")\nif n8n_api_key:\n    logging.info(f\"N8N_API_KEY (primeros 20 chars): {n8n_api_key[:20]}...\")\n\ntry:\n    from fastmcp import FastMCP\n    import requests\n    import json\n    logging.info(\"Módulos importados correctamente.\")\nexcept Exception as e:\n    logging.error(f\"Error al importar módulos: {e}\", exc_info=True)\n    raise\n\nN8N_DOMAIN = n8n_domain\nN8N_API_KEY = n8n_api_key\n\ntry:\n    mcp = FastMCP(name=\"n8n-agent-mcp\")\n    logging.info(\"FastMCP inicializado correctamente.\")\nexcept Exception as e:\n    logging.error(f\"Error al inicializar FastMCP: {e}\", exc_info=True)\n    raise\n\ndef _get_n8n_config():\n    \"\"\"Lee y valida la configuración de n8n.\"\"\"\n    domain = N8N_DOMAIN\n    api_key = N8N_API_KEY\n    if not domain or not api_key:\n        error_msg = \"Error: N8N_DOMAIN y N8N_API_KEY no están definidas en el entorno.\"\n        logging.error(error_msg)\n        raise ValueError(error_msg)\n    domain = domain.rstrip('/')\n    logging.debug(f\"Configuración de n8n validada: {domain}\")\n    return {\"domain\": domain, \"api_key\": api_key}\n\ndef _make_n8n_request(method: str, endpoint: str, data: dict = None) -> dict:\n    \"\"\"Realiza una solicitud a la API de n8n.\"\"\"\n    config = _get_n8n_config()\n    url = f\"{config['domain']}/api/v1/{endpoint.lstrip('/')}\"\n    headers = {\n        'X-N8N-API-KEY': config['api_key'],\n        'Content-Type': 'application/json',\n        'Accept': 'application/json'\n    }\n    try:\n        response = requests.request(method, url, headers=headers, json=data, timeout=30)\n        response.raise_for_status()\n        if response.status_code == 204:\n             return {\"status\": \"success\", \"code\": 204, \"message\": \"Operación completada.\"}\n        try:\n            return response.json()\n        except json.JSONDecodeError:\n             return {\"error\": \"Respuesta no JSON de n8n\", \"status\": response.status_code, \"preview\": response.text[:200]}\n    except requests.exceptions.RequestException as e:\n        error_message = f\"Error en solicitud a n8n: {e}\"\n        if e.response is not None:\n            try: error_details = e.response.json(); error_message += f\" | Detalles: {json.dumps(error_details)}\"\n            except json.JSONDecodeError: error_message += f\" | Respuesta: {e.response.text[:200]}\"\n        logging.error(error_message)\n        raise RuntimeError(error_message)\n    except ValueError as e:\n        logging.error(str(e))\n        raise RuntimeError(str(e))\n\n@mcp.tool\ndef n8n_list_workflows() -> dict:\n    \"\"\"\n    Herramienta MCP para listar workflows de n8n.\n    Llama a GET /api/v1/workflows.\n    \"\"\"\n    try:\n        logging.info(\"Ejecutando herramienta n8n_list_workflows\")\n        return _make_n8n_request(\"GET\", \"workflows\")\n    except Exception as e:\n        error_msg = f\"Fallo al ejecutar n8n_list_workflows: {str(e)}\"\n        logging.error(error_msg, exc_info=True)\n        return {\"error\": error_msg}\n\n# --- Herramienta de Obtención (Añadida) ---\n@mcp.tool\ndef n8n_get_workflow(workflow_id: str) -> dict:\n    \"\"\"\n    [GET /workflows/{id}] Obtiene la estructura JSON completa de un workflow específico por su ID.\n    workflow_id: El ID del workflow (ej: 'fZ4d1bqxODgoy1at').\n    \"\"\"\n    try:\n        return _make_n8n_request(\"GET\", f\"workflows/{workflow_id}\")\n    except Exception as e:\n        return {\"error\": f\"Fallo al ejecutar n8n_get_workflow: {str(e)}\"}\n\n# --- Herramienta de Actualización (Añadida) ---\n@mcp.tool\ndef n8n_update_workflow(workflow_id: str, workflow_json_body: dict) -> dict:\n    \"\"\"\n    [PUT /workflows/{id}] Actualiza (SOBREESCRIBE) un workflow existente.\n    workflow_id: El ID del workflow a actualizar (ej: 'fZ4d1bqxODgoy1at').\n    workflow_json_body: El objeto JSON completo del workflow corregido.\n    \"\"\"\n    try:\n        # El JSON completo se pasa como 'data' (que se convierte en el body)\n        return _make_n8n_request(\"PUT\", f\"workflows/{workflow_id}\", data=workflow_json_body)\n    except Exception as e:\n        return {\"error\": f\"Fallo al ejecutar n8n_update_workflow: {str(e)}\"}\n\nif __name__ == \"__main__\":\n    try:\n        logging.info(\"Llamando a mcp.run()\")\n        mcp.run()\n        logging.info(\"mcp.run() finalizado\")\n    except Exception as e:\n        logging.error(f\"Error en mcp.run(): {e}\", exc_info=True)\n        raise\n\n"
+            },
+            {
+              "text": "--- /home/janny-empresa/run_gemini.sh ---\n\n#!/bin/bash\n# Script para iniciar Gemini CLI con el Agente n8n-mcp\n\n# 1. Actualizar Gemini CLI (como antes)\necho \"Actualizando gemini-cli...\"\nsudo npm install -g @google/gemini-cli\n\n# 2. Definir Credenciales n8n (¡REEMPLAZAR CON VALORES REALES!)\nexport N8N_DOMAIN=\"https://n8n.apex-uk.app/\"\nexport N8N_API_KEY=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MDk5OTUwOS02MTlhLTQ0MWYtOTE1OS0yZWI3ZDBmZTEzZTUiLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwiaWF0IjoxNzYxNDg3Nzk3fQ.Kaz7CYnV6Kq8BGeYMv2hD_IoM6JkaWPbV6LDsD86iFA\"\n\n# 3. Activar el Entorno Virtual de FastMCP\necho \"Activando entorno virtual de FastMCP...\"\nsource /home/janny-empresa/n8n-mcp-server/venv/bin/activate\n\n# 4. Registrar el Servidor MCP (CORREGIDO - args como parámetros posicionales)\n#    (Usamos 'gemini mcp add' con la ruta correcta al python y al script)\necho \"Registrando/Actualizando servidor n8n-agent-mcp...\"\ngemini mcp add n8n-agent-mcp /home/janny-empresa/n8n-mcp-server/venv/bin/python /home/janny-empresa/n8n-mcp-server/server.py \\\n    --scope user \\\n    -e N8N_DOMAIN=\"$N8N_DOMAIN\" \\\n    -e N8N_API_KEY=\"$N8N_API_KEY\"\n\n# 5. Iniciar Gemini\necho \"Iniciando Gemini CLI...\"\ngemini\n\n"
+            },
+            {
+              "text": "\n--- End of content ---"
+            }
+          ],
+          "status": "success",
+          "timestamp": "2025-10-26T21:20:16.668Z",
+          "resultDisplay": "### ReadManyFiles Result (Target Dir: `/home/janny-empresa`)\n\nSuccessfully read and concatenated content from **2 file(s)**.\n\n**Processed Files:**\n- `n8n-mcp-server/server.py`\n- `run_gemini.sh`",
+          "displayName": "ReadManyFiles",
+          "description": "Reads content from multiple files specified by paths or glob patterns within a configured target directory. For text files, it concatenates their content into a single string. It is primarily designed for text-based files. However, it can also process image (e.g., .png, .jpg) and PDF (.pdf) files if their file names or extensions are explicitly included in the 'paths' argument. For these explicitly requested non-text files, their data is read and included in a format suitable for model consumption (e.g., base64 encoded).\n\nThis tool is useful when you need to understand or analyze a collection of files, such as:\n- Getting an overview of a codebase or parts of it (e.g., all TypeScript files in the 'src' directory).\n- Finding where specific functionality is implemented if the user asks broad questions about code.\n- Reviewing documentation files (e.g., all Markdown files in the 'docs' directory).\n- Gathering context from multiple configuration files.\n- When the user asks to \"read all files in X directory\" or \"show me the content of all Y files\".\n\nUse this tool when the user's query implies needing the content of several files simultaneously for context, analysis, or summarization. For text files, it uses default UTF-8 encoding and a '--- {filePath} ---' separator between file contents. The tool inserts a '--- End of content ---' after the last file. Ensure paths are relative to the target directory. Glob patterns like 'src/**/*.js' are supported. Avoid using for single files if a more specific single-file reading tool is available, unless the user specifically requests to process a list containing just one file via this tool. Other binary files (not explicitly requested as image/PDF) are generally skipped. Default excludes apply to common non-text files (except for explicitly requested images/PDFs) and large dependency directories unless 'useDefaultExcludes' is false.",
+          "renderOutputAsMarkdown": true
+        }
+      ],
+      "thoughts": [
+        {
+          "subject": "Considering the Code References",
+          "description": "I'm currently focused on the code references. I've pinpointed `n8n-agent-mcp` appearing in `server.py` and `run_gemini.sh`. The server uses `FastMCP`, and the `run_gemini.sh` script suggests registration, which is interesting.",
+          "timestamp": "2025-10-26T21:20:15.874Z"
+        },
+        {
+          "subject": "Diving Into the Files",
+          "description": "I've just started reading the files, focusing on `server.py` and `run_gemini.sh`. The `server.py` file confirms the use of `FastMCP`. I am trying to determine the role of `n8n-agent-mcp` and how the shell script interacts with it.",
+          "timestamp": "2025-10-26T21:20:16.618Z"
+        }
+      ],
+      "model": "gemini-2.5-pro",
+      "tokens": {
+        "input": 6851,
+        "output": 39,
+        "cached": 0,
+        "thoughts": 146,
+        "tool": 0,
+        "total": 7036
+      }
+    },
+    {
+      "id": "2ea51a08-4eef-4596-b35c-72dddcd54071",
+      "timestamp": "2025-10-26T21:20:16.669Z",
+      "type": "user",
+      "content": "[Function Response: read_many_files]--- /home/janny-empresa/n8n-mcp-server/server.py ---\n\nimport os\nimport sys\nimport logging\n\n# --- Configuración de logging para diagnóstico ---\n# Escribirá a /tmp/fastmcp_n8n_debug.log\nlogging.basicConfig(\n    filename='/tmp/fastmcp_n8n_debug.log',\n    level=logging.DEBUG,\n    format='%(asctime)s - %(levelname)s - %(message)s'\n)\n\n# Registrar el inicio del script\nlogging.info(\"=== INICIANDO server.py ===\")\nlogging.info(f\"Python executable: {sys.executable}\")\nlogging.info(f\"Python path: {sys.path}\")\n\n# Registrar variables de entorno relevantes\nn8n_domain = os.environ.get(\"N8N_DOMAIN\")\nn8n_api_key = os.environ.get(\"N8N_API_KEY\")\nlogging.info(f\"N8N_DOMAIN presente: {'SI' if n8n_domain else 'NO'}\")\nlogging.info(f\"N8N_API_KEY presente: {'SI' if n8n_api_key else 'NO'}\")\nif n8n_domain:\n    logging.info(f\"N8N_DOMAIN (primeros 20 chars): {n8n_domain[:20]}...\")\nif n8n_api_key:\n    logging.info(f\"N8N_API_KEY (primeros 20 chars): {n8n_api_key[:20]}...\")\n\ntry:\n    from fastmcp import FastMCP\n    import requests\n    import json\n    logging.info(\"Módulos importados correctamente.\")\nexcept Exception as e:\n    logging.error(f\"Error al importar módulos: {e}\", exc_info=True)\n    raise\n\nN8N_DOMAIN = n8n_domain\nN8N_API_KEY = n8n_api_key\n\ntry:\n    mcp = FastMCP(name=\"n8n-agent-mcp\")\n    logging.info(\"FastMCP inicializado correctamente.\")\nexcept Exception as e:\n    logging.error(f\"Error al inicializar FastMCP: {e}\", exc_info=True)\n    raise\n\ndef _get_n8n_config():\n    \"\"\"Lee y valida la configuración de n8n.\"\"\"\n    domain = N8N_DOMAIN\n    api_key = N8N_API_KEY\n    if not domain or not api_key:\n        error_msg = \"Error: N8N_DOMAIN y N8N_API_KEY no están definidas en el entorno.\"\n        logging.error(error_msg)\n        raise ValueError(error_msg)\n    domain = domain.rstrip('/')\n    logging.debug(f\"Configuración de n8n validada: {domain}\")\n    return {\"domain\": domain, \"api_key\": api_key}\n\ndef _make_n8n_request(method: str, endpoint: str, data: dict = None) -> dict:\n    \"\"\"Realiza una solicitud a la API de n8n.\"\"\"\n    config = _get_n8n_config()\n    url = f\"{config['domain']}/api/v1/{endpoint.lstrip('/')}\"\n    headers = {\n        'X-N8N-API-KEY': config['api_key'],\n        'Content-Type': 'application/json',\n        'Accept': 'application/json'\n    }\n    try:\n        response = requests.request(method, url, headers=headers, json=data, timeout=30)\n        response.raise_for_status()\n        if response.status_code == 204:\n             return {\"status\": \"success\", \"code\": 204, \"message\": \"Operación completada.\"}\n        try:\n            return response.json()\n        except json.JSONDecodeError:\n             return {\"error\": \"Respuesta no JSON de n8n\", \"status\": response.status_code, \"preview\": response.text[:200]}\n    except requests.exceptions.RequestException as e:\n        error_message = f\"Error en solicitud a n8n: {e}\"\n        if e.response is not None:\n            try: error_details = e.response.json(); error_message += f\" | Detalles: {json.dumps(error_details)}\"\n            except json.JSONDecodeError: error_message += f\" | Respuesta: {e.response.text[:200]}\"\n        logging.error(error_message)\n        raise RuntimeError(error_message)\n    except ValueError as e:\n        logging.error(str(e))\n        raise RuntimeError(str(e))\n\n@mcp.tool\ndef n8n_list_workflows() -> dict:\n    \"\"\"\n    Herramienta MCP para listar workflows de n8n.\n    Llama a GET /api/v1/workflows.\n    \"\"\"\n    try:\n        logging.info(\"Ejecutando herramienta n8n_list_workflows\")\n        return _make_n8n_request(\"GET\", \"workflows\")\n    except Exception as e:\n        error_msg = f\"Fallo al ejecutar n8n_list_workflows: {str(e)}\"\n        logging.error(error_msg, exc_info=True)\n        return {\"error\": error_msg}\n\n# --- Herramienta de Obtención (Añadida) ---\n@mcp.tool\ndef n8n_get_workflow(workflow_id: str) -> dict:\n    \"\"\"\n    [GET /workflows/{id}] Obtiene la estructura JSON completa de un workflow específico por su ID.\n    workflow_id: El ID del workflow (ej: 'fZ4d1bqxODgoy1at').\n    \"\"\"\n    try:\n        return _make_n8n_request(\"GET\", f\"workflows/{workflow_id}\")\n    except Exception as e:\n        return {\"error\": f\"Fallo al ejecutar n8n_get_workflow: {str(e)}\"}\n\n# --- Herramienta de Actualización (Añadida) ---\n@mcp.tool\ndef n8n_update_workflow(workflow_id: str, workflow_json_body: dict) -> dict:\n    \"\"\"\n    [PUT /workflows/{id}] Actualiza (SOBREESCRIBE) un workflow existente.\n    workflow_id: El ID del workflow a actualizar (ej: 'fZ4d1bqxODgoy1at').\n    workflow_json_body: El objeto JSON completo del workflow corregido.\n    \"\"\"\n    try:\n        # El JSON completo se pasa como 'data' (que se convierte en el body)\n        return _make_n8n_request(\"PUT\", f\"workflows/{workflow_id}\", data=workflow_json_body)\n    except Exception as e:\n        return {\"error\": f\"Fallo al ejecutar n8n_update_workflow: {str(e)}\"}\n\nif __name__ == \"__main__\":\n    try:\n        logging.info(\"Llamando a mcp.run()\")\n        mcp.run()\n        logging.info(\"mcp.run() finalizado\")\n    except Exception as e:\n        logging.error(f\"Error en mcp.run(): {e}\", exc_info=True)\n        raise\n\n--- /home/janny-empresa/run_gemini.sh ---\n\n#!/bin/bash\n# Script para iniciar Gemini CLI con el Agente n8n-mcp\n\n# 1. Actualizar Gemini CLI (como antes)\necho \"Actualizando gemini-cli...\"\nsudo npm install -g @google/gemini-cli\n\n# 2. Definir Credenciales n8n (¡REEMPLAZAR CON VALORES REALES!)\nexport N8N_DOMAIN=\"https://n8n.apex-uk.app/\"\nexport N8N_API_KEY=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MDk5OTUwOS02MTlhLTQ0MWYtOTE1OS0yZWI3ZDBmZTEzZTUiLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwiaWF0IjoxNzYxNDg3Nzk3fQ.Kaz7CYnV6Kq8BGeYMv2hD_IoM6JkaWPbV6LDsD86iFA\"\n\n# 3. Activar el Entorno Virtual de FastMCP\necho \"Activando entorno virtual de FastMCP...\"\nsource /home/janny-empresa/n8n-mcp-server/venv/bin/activate\n\n# 4. Registrar el Servidor MCP (CORREGIDO - args como parámetros posicionales)\n#    (Usamos 'gemini mcp add' con la ruta correcta al python y al script)\necho \"Registrando/Actualizando servidor n8n-agent-mcp...\"\ngemini mcp add n8n-agent-mcp /home/janny-empresa/n8n-mcp-server/venv/bin/python /home/janny-empresa/n8n-mcp-server/server.py \\\n    --scope user \\\n    -e N8N_DOMAIN=\"$N8N_DOMAIN\" \\\n    -e N8N_API_KEY=\"$N8N_API_KEY\"\n\n# 5. Iniciar Gemini\necho \"Iniciando Gemini CLI...\"\ngemini\n\n\n--- End of content ---"
+    },
+    {
+      "id": "2275bb1f-2205-43f8-b870-8410db9da186",
+      "timestamp": "2025-10-26T21:20:21.528Z",
+      "type": "gemini",
+      "content": "`n8n-agent-mcp` es un servidor `FastMCP` que actúa como un agente para interactuar con una instancia de n8n. Proporciona herramientas para listar, obtener y actualizar flujos de trabajo de n8n.\n\nEl servidor está definido en `/home/janny-empresa/n8n-mcp-server/server.py` y se registra y se inicia usando el script `/home/janny-empresa/run_gemini.sh`.\n\nEl script `run_gemini.sh` también establece las variables de entorno necesarias `N8N_DOMAIN` y `N8N_API_KEY` para conectarse a la instancia de n8n.\n\nLas herramientas disponibles son:\n* `n8n_list_workflows`: Lista todos los flujos de trabajo.\n* `n8n_get_workflow`: Obtiene un flujo de trabajo específico por su ID.\n* `n8n_update_workflow`: Actualiza un flujo de trabajo específico por su ID con un cuerpo JSON dado.",
+      "thoughts": [
+        {
+          "subject": "Considering the Architecture",
+          "description": "I'm now focusing on how the `n8n-agent-mcp` interacts with the broader n8n ecosystem. The key is understanding its role as a FastMCP server, specifically as an agent. My goal is to grasp how it manages interactions like listing, retrieving, and updating the n8n instance.",
+          "timestamp": "2025-10-26T21:20:19.106Z"
+        },
+        {
+          "subject": "Outlining the Functionality",
+          "description": "I've examined the code and can now detail `n8n-agent-mcp`. It's a `FastMCP` server agent managing the n8n instance. Key functions include listing, retrieving, and updating workflows. The server is defined in `server.py` and activated by `run_gemini.sh`, which also configures connection details via environment variables.",
+          "timestamp": "2025-10-26T21:20:20.954Z"
+        }
+      ],
+      "tokens": {
+        "input": 9479,
+        "output": 222,
+        "cached": 6470,
+        "thoughts": 244,
+        "tool": 0,
+        "total": 9945
+      },
+      "model": "gemini-2.5-pro"
+    }
+  ]
+}
